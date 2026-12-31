@@ -87,6 +87,19 @@ h1.script,h2.script,h3.script{animation:glow 2.8s ease-in-out infinite}
 .boxes b.tick{transform:scale(1.18);color:#e8c39a}
 .dateCard{transition:transform .3s}
 .dateCard:active{transform:scale(.97) rotate(-.5deg)}
+
+.screen{transform-origin:100% 100%}
+@keyframes pageFlip{0%{opacity:0;transform:perspective(1100px) rotateX(58deg) rotateY(-34deg) translate(46px,70px);filter:brightness(.7)}55%{opacity:1;filter:brightness(1.07)}100%{opacity:1;transform:none;filter:none}}
+@keyframes pageOut{to{opacity:0;transform:perspective(1100px) rotateX(-34deg) rotateY(26deg) translate(-30px,-46px);filter:brightness(.78)}}
+.btn{animation:btnFloat 2.4s ease-in-out infinite;transition:transform .16s}
+@keyframes btnFloat{0%,100%{box-shadow:0 12px 28px #a83a5c66}50%{box-shadow:0 18px 38px #c95d7e99}}
+.btn:active{transform:scale(.92) rotate(-1.2deg)}
+.voiceBtn{animation:btnFloat 2.4s ease-in-out infinite}
+.voiceBtn:active{transform:scale(.92)}
+.tapHeart{position:fixed;z-index:99;pointer-events:none;font-size:30px;transform:translate(-50%,-50%);animation:tapUp 1.15s ease-out forwards;text-shadow:0 4px 14px #c95d7e}
+@keyframes tapUp{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-14deg)}22%{opacity:1;transform:translate(-50%,-78%) scale(1.35) rotate(8deg)}100%{opacity:0;transform:translate(-50%,-240%) scale(.95) rotate(-8deg)}}
+.ripple{position:fixed;z-index:98;pointer-events:none;width:16px;height:16px;border:2px solid #e8a7bd;border-radius:50%;transform:translate(-50%,-50%);animation:rip .75s ease-out forwards}
+@keyframes rip{to{width:110px;height:110px;opacity:0}}
 </style></head><body>
 <canvas id="c"></canvas>
 <div class="wrap">
@@ -208,6 +221,20 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden){wasPlaying=!bg.paused;bg.pause();voice.pause()}
  else if(wasPlaying){bg.play().catch(()=>{})}});
 addEventListener('pagehide',()=>{bg.pause();voice.pause()});
+
+addEventListener('pointerdown',e=>{
+ const h=document.createElement('div');h.className='tapHeart';h.textContent='❤';
+ h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';document.body.appendChild(h);
+ const r=document.createElement('div');r.className='ripple';
+ r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);
+ setTimeout(()=>{h.remove();r.remove()},1200);
+ for(let i=0;i<3;i++){const m=document.createElement('div');m.className='tapHeart';
+  m.textContent='♥';m.style.fontSize='17px';
+  m.style.left=(e.clientX+(Math.random()-.5)*56)+'px';
+  m.style.top=(e.clientY+(Math.random()-.5)*26)+'px';
+  m.style.animationDelay=(i*.09)+'s';document.body.appendChild(m);
+  setTimeout(()=>m.remove(),1350)}
+});
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');let W,H,parts=[];
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}addEventListener('resize',rs);rs();
 for(let i=0;i<55;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.8+Math.random()*2,v:.25+Math.random()*.7,o:.2+Math.random()*.5,sw:Math.random()*6.28});
