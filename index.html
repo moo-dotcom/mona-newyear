@@ -1,99 +1,93 @@
 <!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لمنى ❤</title>
+<title>my fav person ❤</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:system-ui,sans-serif;background:linear-gradient(165deg,#fff5f8,#ffe3ee 60%,#ffd3e6);color:#8a2a4a;min-height:100vh}
+body{font-family:'Amiri',serif;background:radial-gradient(ellipse at 50% 30%,#4a0a1e,#2b0510 70%);color:#5a2436;min-height:100vh;overflow-x:hidden}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
-.wrap{position:relative;z-index:1;max-width:480px;margin:auto;padding:26px 18px 50px}
-.screen{display:none;animation:fade .45s}
+.wrap{position:relative;z-index:1;max-width:480px;margin:auto;padding:30px 20px 56px}
+.screen{display:none;animation:fade .5s}
 .screen.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.center{min-height:88vh;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:15px}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.center{min-height:88vh;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
 .center.on{display:flex}
-.heart{font-size:80px;animation:pulse 1.4s infinite;filter:drop-shadow(0 10px 18px #e7548066)}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
-h1{font-size:29px;color:#c73a68}
-.hint{color:#b0607e;font-size:15px}
-input{font-size:22px;text-align:center;padding:15px;border:2px solid #f7a8c4;border-radius:18px;width:240px;background:#ffffffcc;outline:none;letter-spacing:6px;color:#8a2a4a}
-.btn{background:linear-gradient(135deg,#f06a93,#e75480);color:#fff;border:0;font-size:19px;font-weight:700;padding:15px 46px;border-radius:99px;cursor:pointer;box-shadow:0 10px 24px #e7548055}
-.btn:active{transform:scale(.96)}
-.err{color:#c0392b;min-height:22px;font-size:15px}
-.hello{text-align:center;margin:14px 0 24px}
-.hello .heart{font-size:56px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.tile{background:#ffffffd9;border-radius:24px;padding:26px 10px;text-align:center;cursor:pointer;box-shadow:0 10px 26px #e7548022;border:1px solid #ffd3e6}
-.tile:active{transform:scale(.97)}
-.tile .ic{font-size:40px;display:block;margin-bottom:10px}
-.tile b{font-size:18px;color:#c73a68}
-.card{background:#ffffffd9;border-radius:24px;padding:26px 22px;margin:16px 0;box-shadow:0 10px 30px #e7548022;text-align:center;border:1px solid #ffd3e6}
-.card h2{color:#e75480;margin-bottom:14px;font-size:24px}
-.card p{line-height:2.1;font-size:17.5px}
-.back{background:#fff;color:#e75480;border:2px solid #f7a8c4;font-size:16px;font-weight:700;padding:11px 30px;border-radius:99px;cursor:pointer;margin-bottom:6px}
-.big{font-size:52px;font-weight:800;color:#e75480;line-height:1.2}
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+.env{font-size:92px;cursor:pointer;animation:bob 2s infinite;filter:drop-shadow(0 14px 22px #0008)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.lock h1{color:#f3d9c8;font-size:44px}
+.lock p{color:#d9a7b8;font-size:17px}
+input{font-size:22px;text-align:center;padding:14px;border:1.5px solid #a86a7e;border-radius:14px;width:240px;background:#ffffff14;color:#ffe9f0;outline:none;letter-spacing:6px}
+input::placeholder{color:#c98fa5}
+.btn{background:transparent;color:#f3d9c8;border:1.5px solid #c98fa5;font-family:'Great Vibes',cursive;font-size:30px;padding:8px 44px;border-radius:99px;cursor:pointer}
+.btn:active{transform:scale(.96);background:#ffffff14}
+.err{color:#ff9db4;min-height:22px;font-size:16px}
+.letter{position:relative;background:#f7ecd7;border-radius:6px;padding:44px 30px 52px;text-align:center;box-shadow:0 24px 50px #000a;margin-top:8px;
+background-image:radial-gradient(#e8d5b5 1px,transparent 1.4px);background-size:14px 14px;background-color:#f7ecd7}
+.letter:before{content:"";position:absolute;inset:-13px;border-radius:10px;z-index:-1;
+background:radial-gradient(circle at 10px 10px,#f3e6cf 9px,transparent 10px);background-size:26px 26px;opacity:.95}
+.letter h2{font-family:'Great Vibes',cursive;font-size:46px;color:#7a1f3d;font-weight:400;margin-bottom:18px}
+.letter p{font-size:19.5px;line-height:2.15;color:#5a2436}
+.holly{position:absolute;top:-22px;left:-6px;font-size:40px;transform:rotate(-18deg)}
+.tree{position:absolute;bottom:-26px;right:-10px;font-size:58px;filter:drop-shadow(0 8px 12px #0007)}
+.next{display:block;margin:44px auto 0}
+.card{background:#f7ecd7;border-radius:10px;padding:34px 26px;text-align:center;box-shadow:0 24px 50px #000a;position:relative}
+.card:before{content:"";position:absolute;inset:-13px;border-radius:12px;z-index:-1;background:radial-gradient(circle at 10px 10px,#f3e6cf 9px,transparent 10px);background-size:26px 26px;opacity:.95}
+.card h2{font-family:'Great Vibes',cursive;font-size:42px;color:#7a1f3d;font-weight:400;margin-bottom:16px}
+.big{font-size:56px;font-weight:700;color:#a12347;line-height:1.2}
 .units{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.units div{background:#ffe4ec;border-radius:16px;padding:12px 4px}
-.units b{display:block;font-size:25px;color:#e75480}
-.units span{font-size:13px;color:#b0607e}
-.item{display:flex;gap:14px;text-align:right;padding:15px 2px;border-bottom:1px dashed #f7a8c4;align-items:flex-start}
+.units div{background:#f1dfc4;border-radius:14px;padding:12px 4px}
+.units b{display:block;font-size:25px;color:#a12347}
+.units span{font-size:14px;color:#8a5a6a}
+.item{text-align:right;padding:14px 2px;border-bottom:1px dashed #cbb28e;font-size:18px;line-height:1.9}
 .item:last-child{border-bottom:0}
-.item .ic{font-size:28px}
-.item b{color:#c73a68;display:block;font-size:17px}
-.item span{color:#a04a68;font-size:15px;line-height:1.8}
-.date{display:flex;justify-content:space-between;align-items:center;padding:15px 2px;border-bottom:1px dashed #f7a8c4;font-size:16.5px}
+.item b{color:#a12347}
+.date{display:flex;justify-content:space-between;align-items:center;padding:14px 2px;border-bottom:1px dashed #cbb28e;font-size:17.5px}
 .date:last-child{border-bottom:0}
-.date b{color:#e75480;background:#ffe4ec;padding:5px 14px;border-radius:99px;font-size:15px;white-space:nowrap}
-.footer{text-align:center;font-size:20px;margin-top:26px;color:#c73a68;font-weight:700}
+.date b{color:#7a1f3d;background:#f1dfc4;padding:4px 14px;border-radius:99px;font-size:15.5px;white-space:nowrap}
+.back{display:block;margin:0 auto 26px}
+.footer{text-align:center;color:#d9a7b8;font-size:19px;margin-top:34px}
 </style></head><body>
 <canvas id="c"></canvas>
 <div class="wrap">
 
-<div class="screen center on" id="lock">
-<div class="heart">❤️</div>
-<h1>موقع صغير معمول عشانك</h1>
-<p class="hint">تلميح: تاريخ أول مرة اتكلمنا فيه</p>
+<div class="screen center lock on" id="lock">
+<div class="env">💌</div>
+<h1 class="script">for my fav person</h1>
+<p>تلميح: تاريخ أول مرة اتكلمنا فيه</p>
 <input id="pw" type="password" inputmode="numeric" placeholder="••••">
-<button class="btn" onclick="openSite()">افتحي</button>
+<button class="btn" onclick="openSite()">open</button>
 <div class="err" id="err"></div>
 </div>
 
-<div class="screen" id="home">
-<div class="hello"><div class="heart">💗</div><h1>أهلاً بيكي يا منى</h1>
-<p class="hint">اختاري اللي عايزة تشوفيه</p></div>
-<div class="grid">
-<div class="tile" onclick="go('letter')"><span class="ic">💌</span><b>رسالة ليكي</b></div>
-<div class="tile" onclick="go('memories')"><span class="ic">🌸</span><b>ذكرياتنا</b></div>
-<div class="tile" onclick="go('counter')"><span class="ic">⏳</span><b>عدادنا</b></div>
-<div class="tile" onclick="go('dates')"><span class="ic">📅</span><b>تواريخ مهمة</b></div>
-</div>
-<div class="footer">كل سنة وانتِ معايا ❤️</div>
-</div>
-
 <div class="screen" id="letter">
-<button class="back" onclick="go('home')">→ رجوع</button>
-<div class="card"><h2>💌 رسالة ليكي</h2>
-<p>سنة عدّت وسنة جاية، وانتِ لسه أجمل حكاية.<br>
-كل سنة وانتِ قريبة مني، وضحكتك هي أغلى هدية.</p>
-<p style="margin-top:14px">من أول يوم اتكلمنا وأنا حاسس إن وجودك في حياتي مش حاجة عادية. بتكلميني كتير ودايمًا موجودة، وبتهتمي بيا اهتمام عمري ما هنساه، والاهتمام ده نقطة ضعفي أصلًا.</p>
-<p style="margin-top:14px">انتِ دلوعة وبحسك زي بنتي، وفي نفس الوقت انتِ حبيبتي، وده لوحده كفاية يخلي كل سنة أحلى من اللي قبلها.</p>
-<p style="margin-top:14px"><b>كل سنة وانتِ معايا يا منى ❤️</b></p></div>
+<div class="letter">
+<div class="holly">🌿</div>
+<h2>my fav person</h2>
+<p>سنة جديدة بتبدأ وبجد عايز أقولك إن أنا مبسوط إننا سوا وبوجودك دايمًا، ونفضل نعيش مع بعض تفاصيل كتير حلوة ونعمل ذكريات أحلى من كل اللي فات ❤️</p>
+<p style="margin-top:16px">يمكن مش عارف السنة دي مخبيالنا إيه، بس عارف إني عايز أعيشها معاكي، وأكون سبب دايمًا في ضحكتك، وأفضل دايمًا معاكي.</p>
+<p style="margin-top:16px">كل سنة وإنتِ أحلى حاجة حصلتلي، وكل سنة وإنتِ أقرب شخص ليا. بحبك أوي، ويارب كل السنين الجاية نبدأها دايمًا وإحنا سوا ❤️</p>
+<div class="tree">🎄</div>
+</div>
+<button class="btn next" onclick="go('memories')">Our memories →</button>
 </div>
 
 <div class="screen" id="memories">
-<button class="back" onclick="go('home')">→ رجوع</button>
-<div class="card"><h2>🌸 ذكرياتنا</h2>
-<div class="item"><span class="ic">💬</span><div><b>أول مرة اتكلمنا</b><span>14 يناير 2025، اليوم اللي بدأت فيه الحكاية كلها.</span></div></div>
-<div class="item"><span class="ic">💗</span><div><b>كل يوم كلامنا</b><span>كلامك الكتير ووجودك الدايم، أحلى عادة في يومي.</span></div></div>
-<div class="item"><span class="ic">🎀</span><div><b>دلعك</b><span>دلوعة وبحسك زي بنتي، وده من أكتر الحاجات اللي بحبها فيكي.</span></div></div>
-<div class="item"><span class="ic">🎆</span><div><b>راس السنة دي</b><span>31 ديسمبر 2026، وسنة جديدة تبدأ وانتِ معايا.</span></div></div>
-<div class="item"><span class="ic">✨</span><div><b>اللي جاي</b><span>لسه ذكريات كتير هتتكتب، وكلها وانتِ فيها.</span></div></div>
-</div></div>
+<div class="card"><h2>Our memories</h2>
+<div class="item">💬 <b>أول مرة اتكلمنا</b><br>14 يناير 2025، اليوم اللي بدأت فيه الحكاية كلها.</div>
+<div class="item">💗 <b>كل يوم كلامنا</b><br>كلامك الكتير ووجودك الدايم، أحلى عادة في يومي.</div>
+<div class="item">🎀 <b>دلعك</b><br>دلوعة وبحسك زي بنتي، وده من أكتر الحاجات اللي بحبها فيكي.</div>
+<div class="item">🎆 <b>راس السنة دي</b><br>31 ديسمبر 2026، وسنة جديدة تبدأ وانتِ معايا.</div>
+<div class="item">✨ <b>اللي جاي</b><br>لسه ذكريات كتير هتتكتب، وكلها وانتِ فيها.</div>
+</div>
+<button class="btn next" onclick="go('counter')">Our counter →</button>
+<button class="btn back" style="margin-top:16px" onclick="go('letter')">← back</button>
+</div>
 
 <div class="screen" id="counter">
-<button class="back" onclick="go('home')">→ رجوع</button>
-<div class="card"><h2>⏳ عدادنا</h2>
+<div class="card"><h2>Our counter</h2>
 <div class="big" id="days">0</div>
-<p>يوم من أول ما اتكلمنا</p>
+<p style="font-size:18px">يوم من أول ما اتكلمنا</p>
 <div class="units">
 <div><b id="y">0</b><span>سنة</span></div>
 <div><b id="m">0</b><span>شهر</span></div>
@@ -102,18 +96,22 @@ input{font-size:22px;text-align:center;padding:15px;border:2px solid #f7a8c4;bor
 <div><b id="min">0</b><span>دقيقة</span></div>
 <div><b id="s">0</b><span>ثانية</span></div>
 </div>
-<p style="margin-top:16px">وكل ثانية منهم وانتِ أغلى ما فيهم ❤</p></div>
+<p style="margin-top:16px;font-size:18px">وكل ثانية منهم وانتِ أغلى ما فيهم ❤</p></div>
+<button class="btn next" onclick="go('dates')">Important dates →</button>
+<button class="btn back" style="margin-top:16px" onclick="go('memories')">← back</button>
 </div>
 
 <div class="screen" id="dates">
-<button class="back" onclick="go('home')">→ رجوع</button>
-<div class="card"><h2>📅 تواريخ مهمة</h2>
+<div class="card"><h2>Important dates</h2>
 <div class="date"><span>أول يوم اتكلمنا فيه</span><b>14 / 1 / 2025</b></div>
 <div class="date"><span>سنة على أول كلامنا</span><b>14 / 1 / 2026</b></div>
 <div class="date"><span>راس السنة</span><b>31 / 12 / 2026</b></div>
 <div class="date"><span>سنتين على أول كلامنا</span><b>14 / 1 / 2027</b></div>
 <div class="date"><span>السنة الجاية</span><b>أحلى بيكي</b></div>
-</div></div>
+</div>
+<div class="footer">كل سنة وانتِ معايا يا منى ❤️</div>
+<button class="btn back" style="margin-top:22px" onclick="go('letter')">← back to the letter</button>
+</div>
 
 </div>
 <script>
@@ -121,11 +119,13 @@ const PASS="1401";
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
  document.getElementById(id).classList.add('on');scrollTo(0,0)}
 function openSite(){
- if(document.getElementById('pw').value===PASS){go('home');burst()}
+ if(document.getElementById('pw').value===PASS){go('letter');burst()}
  else document.getElementById('err').textContent='كلمة السر غلط، جربي تاني يا دلوعة 💗';
 }
 document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')openSite()});
 const start=new Date('2025-01-14T00:00:00');
+const yEl=document.getElementById('y'),mEl=document.getElementById('m'),dEl=document.getElementById('d'),
+hEl=document.getElementById('h'),minEl=document.getElementById('min'),sEl=document.getElementById('s');
 function tick(){const now=new Date();
  document.getElementById('days').textContent=Math.floor((now-start)/864e5);
  let y=now.getFullYear()-start.getFullYear(),m=now.getMonth()-start.getMonth(),d=now.getDate()-start.getDate();
@@ -133,15 +133,17 @@ function tick(){const now=new Date();
  if(m<0){y--;m+=12}
  yEl.textContent=y;mEl.textContent=m;dEl.textContent=d;
  hEl.textContent=now.getHours();minEl.textContent=now.getMinutes();sEl.textContent=now.getSeconds();}
-const yEl=document.getElementById('y'),mEl=document.getElementById('m'),dEl=document.getElementById('d'),
-hEl=document.getElementById('h'),minEl=document.getElementById('min'),sEl=document.getElementById('s');
 setInterval(tick,1000);tick();
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');let W,H,parts=[];
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}addEventListener('resize',rs);rs();
-for(let i=0;i<26;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:10+Math.random()*15,v:.3+Math.random()*.7,o:.2+Math.random()*.45});
-function burst(){for(let i=0;i<45;i++)parts.push({x:W/2,y:H/3,s:13+Math.random()*17,v:1+Math.random()*2,o:1,vx:(Math.random()-.5)*6})}
-(function loop(){ctx.clearRect(0,0,W,H);
- parts.forEach(p=>{ctx.globalAlpha=p.o;ctx.font=p.s+'px serif';ctx.fillText('❤',p.x,p.y);
-  p.y-=p.v;if(p.vx)p.x+=p.vx;if(p.y<-30){p.y=H+30;p.x=Math.random()*W;p.vx=0}});
- requestAnimationFrame(loop)})();
+for(let i=0;i<70;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.8+Math.random()*2.2,v:.25+Math.random()*.8,o:.25+Math.random()*.6,sw:Math.random()*6.28});
+function burst(){for(let i=0;i<40;i++)parts.push({x:W/2,y:H/3,r:2+Math.random()*2.5,v:1+Math.random()*2,o:1,vx:(Math.random()-.5)*6,sw:0,heart:true})}
+(function loop(t){ctx.clearRect(0,0,W,H);
+ parts.forEach(p=>{ctx.globalAlpha=p.o;
+  if(p.heart){ctx.font='18px serif';ctx.fillText('❤',p.x,p.y)}
+  else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x+Math.sin(t/900+p.sw)*14,p.y,p.r,0,6.29);ctx.fill()}
+  p.y+=p.heart?-p.v:p.v;if(p.vx)p.x+=p.vx;
+  if(p.y>H+10){p.y=-10;p.x=Math.random()*W}
+  if(p.y<-30){p.y=H+30;p.x=Math.random()*W;p.vx=0;p.heart=false}});
+ requestAnimationFrame(loop)})(0);
 </script></body></html>
