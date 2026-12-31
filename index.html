@@ -150,7 +150,7 @@ function go(id){history.pushState({screen:id},'', '#'+id);show(id)}
 history.replaceState({screen:'lock'},'','#lock');
 addEventListener('popstate',e=>{show((e.state&&e.state.screen)||'lock')});
 function openSite(){
- if(document.getElementById('pw').value.trim()==="1401"){go('dates');burst()}
+ if(document.getElementById('pw').value.trim()==="14125"){go('dates');burst()}
  else document.getElementById('err').textContent='كلمة السر غلط، جربي تاني يا دلوعة 💗';
 }
 document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')openSite()});
