@@ -242,14 +242,9 @@ function burst(){for(let i=0;i<38;i++)parts.push({x:W/2,y:H/3,r:2,v:1+Math.rando
 (function loop(t){ctx.clearRect(0,0,W,H);
  parts.forEach(p=>{ctx.globalAlpha=p.o;
   if(p.heart){ctx.font='17px serif';ctx.fillText('❤',p.x,p.y)}
-  else{const sx=p.x+Math.sin(t/1100+p.sw)*16;ctx.fillStyle='#f3d9c8';
-   ctx.beginPath();ctx.arc(sx,p.y,p.r*.8,0,6.29);ctx.fill();
-   ctx.globalAlpha=p.o*.55;ctx.strokeStyle='#e8c39a';ctx.lineWidth=1;
-   const L=p.r*4.2;ctx.beginPath();
-   ctx.moveTo(sx-L,p.y);ctx.lineTo(sx+L,p.y);
-   ctx.moveTo(sx,p.y-L);ctx.lineTo(sx,p.y+L);ctx.stroke()}
-  p.y+=p.heart?-p.v:p.v;if(p.vx)p.x+=p.vx;
-  if(p.y>H+10){p.y=-10;p.x=Math.random()*W}
-  if(p.y<-30){p.y=H+30;p.x=Math.random()*W;p.vx=0;p.heart=false}});
+  else{const sx=p.x+Math.sin(t/1100+p.sw)*16;
+   ctx.save();ctx.translate(sx,p.y);ctx.rotate(t/2400+p.sw);
+   ctx.fillStyle='#ffffff';ctx.font=(p.r*7)+'px serif';
+   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('❄',0,0);ctx.restore()}});
  requestAnimationFrame(loop)})(0);
 </script></body></html>
