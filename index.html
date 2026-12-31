@@ -1,0 +1,95 @@
+<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لمنى ❤</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:linear-gradient(160deg,#fff0f5,#ffe4ec 55%,#ffd6e7);color:#7a1f3d;min-height:100vh;overflow-x:hidden}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:520px;margin:auto;padding:28px 18px 60px}
+#lock{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
+.heart{font-size:74px;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+h1{font-size:30px}
+input{font-size:20px;text-align:center;padding:14px;border:2px solid #f7a8c4;border-radius:16px;width:230px;background:#fff;outline:none;letter-spacing:4px}
+button{background:#e75480;color:#fff;border:0;font-size:19px;padding:14px 42px;border-radius:99px;cursor:pointer;box-shadow:0 8px 22px #e7548055}
+button:active{transform:scale(.96)}
+.err{color:#c0392b;min-height:24px}
+#site{display:none}
+.card{background:#ffffffd9;border-radius:24px;padding:24px;margin:18px 0;box-shadow:0 10px 30px #e7548022;text-align:center}
+.card h2{color:#e75480;margin-bottom:12px;font-size:23px}
+.card p{line-height:2;font-size:17px}
+.big{font-size:44px;font-weight:800;color:#e75480}
+.units{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.units div{background:#ffe4ec;border-radius:16px;padding:10px 6px;flex:1}
+.units b{display:block;font-size:24px;color:#e75480}
+.date{display:flex;justify-content:space-between;padding:12px 4px;border-bottom:1px dashed #f7a8c4;font-size:16px}
+.reason{text-align:right;padding:10px 4px;font-size:17px;line-height:1.9}
+.footer{text-align:center;font-size:22px;margin-top:26px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="wrap">
+<div id="lock">
+<div class="heart">❤️</div>
+<h1>موقع صغير معمول عشانك</h1>
+<p>اكتبي كلمة السر عشان يفتح</p>
+<input id="pw" type="password" inputmode="numeric" placeholder="••••">
+<button onclick="openSite()">افتحي</button>
+<div class="err" id="err"></div>
+</div>
+<div id="site">
+<div class="card"><h2>لمنى ❤</h2>
+<p>سنة عدّت وسنة جاية، وانتِ لسه أجمل حكاية.<br>
+كل سنة وانتِ قريبة مني، وضحكتك هي أغلى هدية.<br>
+الموقع الصغير ده معمول عشان أقولك إن وجودك في حياتي مش حاجة عادية، وإن كل يوم بيعدي وانتِ فيه بيبقى أحلى من اللي قبله.</p></div>
+
+<div class="card"><h2>بقالنا سوا</h2>
+<div class="big" id="days">0</div><p>يوم من أول ما اتكلمنا</p>
+<div class="units">
+<div><b id="y">0</b>سنة</div><div><b id="m">0</b>شهر</div><div><b id="d">0</b>يوم</div>
+<div><b id="h">0</b>ساعة</div><div><b id="min">0</b>دقيقة</div><div><b id="s">0</b>ثانية</div>
+</div></div>
+
+<div class="card"><h2>تواريخ ما تتنسيش</h2>
+<div class="date"><span>أول يوم اتكلمنا فيه</span><b>14 / 1 / 2025</b></div>
+<div class="date"><span>النهاردة، راس السنة</span><b>31 / 12 / 2026</b></div>
+<div class="date"><span>السنة الجاية</span><b>أحلى بيكي</b></div>
+</div>
+
+<div class="card"><h2>ليه بحبك؟</h2>
+<div class="reason">💗 عشان دلوعة، وبحسك زي بنتي</div>
+<div class="reason">💗 عشان بتكلميني كتير ودايمًا موجودة</div>
+<div class="reason">💗 عشان بتهتمي بيا، والاهتمام نقطة ضعفي</div>
+<div class="reason">💗 وعشان انتِ حبيبتي، وده لوحده كفاية</div>
+</div>
+<div class="footer">كل سنة وانتِ معايا يا منى ❤️</div>
+</div></div>
+<script>
+const PASS="1401";
+function openSite(){
+ if(document.getElementById('pw').value===PASS){
+  document.getElementById('lock').style.display='none';
+  document.getElementById('site').style.display='block';
+  burst();
+ }else document.getElementById('err').textContent='كلمة السر غلط، جربي تاني يا دلوعة';
+}
+document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')openSite()});
+const start=new Date('2025-01-14T00:00:00');
+function tick(){
+ const now=new Date();let diff=now-start;
+ document.getElementById('days').textContent=Math.floor(diff/864e5);
+ let y=now.getFullYear()-start.getFullYear(),m=now.getMonth()-start.getMonth(),d=now.getDate()-start.getDate();
+ if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
+ if(m<0){y--;m+=12}
+ document.getElementById('y').textContent=y;document.getElementById('m').textContent=m;document.getElementById('d').textContent=d;
+ document.getElementById('h').textContent=now.getHours();document.getElementById('min').textContent=now.getMinutes();document.getElementById('s').textContent=now.getSeconds();
+}
+setInterval(tick,1000);tick();
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');let W,H,parts=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}addEventListener('resize',rs);rs();
+for(let i=0;i<28;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:10+Math.random()*16,v:.3+Math.random()*.7,o:.25+Math.random()*.5});
+function burst(){for(let i=0;i<40;i++)parts.push({x:W/2,y:H/3,s:14+Math.random()*18,v:1+Math.random()*2,o:1,vx:(Math.random()-.5)*6})}
+(function loop(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#e75480';
+ parts.forEach(p=>{ctx.globalAlpha=p.o;ctx.font=p.s+'px serif';ctx.fillText('❤',p.x,p.y);
+  p.y-=p.v;if(p.vx)p.x+=p.vx;if(p.y<-30){p.y=H+30;p.x=Math.random()*W}});
+ requestAnimationFrame(loop)})();
+</script></body></html>
