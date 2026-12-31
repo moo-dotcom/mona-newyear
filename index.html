@@ -168,6 +168,11 @@ function playVoice(){
  if(voice.paused){bg.volume=.12;voice.play();vbtn.textContent='⏸ صوتي شغال...'}
  else{voice.pause();bg.volume=.55;vbtn.textContent='▶ اسمعي صوتي'}}
 voice.addEventListener('ended',()=>{bg.volume=.55;vbtn.textContent='▶ اسمعي صوتي تاني'});
+let wasPlaying=false;
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){wasPlaying=!bg.paused;bg.pause();voice.pause()}
+ else if(wasPlaying){bg.play().catch(()=>{})}});
+addEventListener('pagehide',()=>{bg.pause();voice.pause()});
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');let W,H,parts=[];
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}addEventListener('resize',rs);rs();
 for(let i=0;i<55;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.8+Math.random()*2,v:.25+Math.random()*.7,o:.2+Math.random()*.5,sw:Math.random()*6.28});
