@@ -237,12 +237,17 @@ addEventListener('pointerdown',e=>{
 });
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');let W,H,parts=[];
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}addEventListener('resize',rs);rs();
-for(let i=0;i<55;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.8+Math.random()*2,v:.25+Math.random()*.7,o:.2+Math.random()*.5,sw:Math.random()*6.28});
+for(let i=0;i<34;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.8+Math.random()*2,v:.25+Math.random()*.7,o:.2+Math.random()*.5,sw:Math.random()*6.28});
 function burst(){for(let i=0;i<38;i++)parts.push({x:W/2,y:H/3,r:2,v:1+Math.random()*2,o:1,vx:(Math.random()-.5)*6,sw:0,heart:true})}
 (function loop(t){ctx.clearRect(0,0,W,H);
  parts.forEach(p=>{ctx.globalAlpha=p.o;
   if(p.heart){ctx.font='17px serif';ctx.fillText('❤',p.x,p.y)}
-  else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x+Math.sin(t/900+p.sw)*13,p.y,p.r,0,6.29);ctx.fill()}
+  else{const sx=p.x+Math.sin(t/1100+p.sw)*16;ctx.fillStyle='#f3d9c8';
+   ctx.beginPath();ctx.arc(sx,p.y,p.r*.8,0,6.29);ctx.fill();
+   ctx.globalAlpha=p.o*.55;ctx.strokeStyle='#e8c39a';ctx.lineWidth=1;
+   const L=p.r*4.2;ctx.beginPath();
+   ctx.moveTo(sx-L,p.y);ctx.lineTo(sx+L,p.y);
+   ctx.moveTo(sx,p.y-L);ctx.lineTo(sx,p.y+L);ctx.stroke()}
   p.y+=p.heart?-p.v:p.v;if(p.vx)p.x+=p.vx;
   if(p.y>H+10){p.y=-10;p.x=Math.random()*W}
   if(p.y<-30){p.y=H+30;p.x=Math.random()*W;p.vx=0;p.heart=false}});
