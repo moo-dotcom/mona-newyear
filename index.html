@@ -182,7 +182,7 @@ let tapped=false;
 function tapEnv(){
  if(tapped)return;tapped=true;startMusic();burst();
  document.getElementById('envWrap').classList.add('up');document.querySelector('.env').classList.add('open');
- const msg="كل سنة بنسى أعملك حاجة تخصك، المرة دي حاولت أعملك حاجة برغم الفترة اللي بينا، عشان تعرفي قد إيه أنا لسه بحبك";
+ const msg="انتي فاكراني هنسى أعملك حاجة زي كل مرة؟ المرة دي حاولت أعملك حاجة برغم الفترة اللي بينا، عشان تعرفي قد إيه أنا لسه بحبك";
  const el=document.getElementById('type');let i=0;
  setTimeout(()=>{const t=setInterval(()=>{el.textContent=msg.slice(0,++i);
    if(i>=msg.length){clearInterval(t);document.getElementById('pwBox').classList.add('show')}},55)},650);
